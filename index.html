@@ -28,9 +28,9 @@
     <section class="intro" aria-labelledby="hero-name">
       <div class="wrap hero">
         <div class="hero-copy">
-          <p class="location"><span class="locator" aria-hidden="true"></span>Boston, Massachusetts</p>
           <h1 id="hero-name">Clemens <em>Li</em><span class="name-period">.</span></h1>
           <p class="hero-role">Full-stack software engineer</p>
+          <p class="location"><span class="locator" aria-hidden="true"></span>Brooklyn, NY &middot; Boston, MA</p>
         </div>
         <div class="hero-intro">
           <p class="lede">I study computer science at Boston University and work as a full-stack engineering intern at Athens, where I develop document search tools and dynamic block-based notebooks.</p>
@@ -42,10 +42,9 @@
       </div>
     </section>
 
-    <section class="work wrap section" id="projects" aria-labelledby="projects-title">
-      <div class="section-head">
-        <div><p class="eyebrow"><span class="rule"></span>2024–present</p>
-        <h2 id="projects-title">Selected projects<span class="dot">.</span></h2></div>
+    <section class="work section" id="projects" aria-labelledby="projects-title">
+      <div class="wrap section-head">
+        <h2 id="projects-title">Selected projects<span class="dot">.</span></h2>
       </div>
       <div data-carousel role="region" aria-labelledby="projects-title">
         <div class="project-grid carousel-track" id="project-slides">
@@ -86,15 +85,19 @@
             </div>
           </article>
         </div>
-        <button type="button" hidden class="carousel-arrow previous" aria-label="Previous project" aria-controls="project-slides"></button>
-        <button type="button" hidden class="carousel-arrow next" aria-label="Next project" aria-controls="project-slides"></button>
+        <button type="button" hidden class="carousel-arrow previous" aria-label="Previous project" aria-controls="project-slides">
+          <svg viewBox="0 0 34 34" aria-hidden="true" focusable="false"><polygon points="22 4 9 17 22 30 26 26 17 17 26 8" /></svg>
+        </button>
+        <button type="button" hidden class="carousel-arrow next" aria-label="Next project" aria-controls="project-slides">
+          <svg viewBox="0 0 34 34" aria-hidden="true" focusable="false"><polygon points="12 4 25 17 12 30 8 26 17 17 8 8" /></svg>
+        </button>
         <span class="sr-only carousel-announcement" role="status" aria-atomic="true"></span>
       </div>
     </section>
 
     <section class="experience-section" id="experience" aria-labelledby="experience-title">
       <div class="wrap section">
-        <div class="section-head"><div><p class="eyebrow"><span class="rule"></span>Software engineering</p><h2 id="experience-title">Experience<span class="dot">.</span></h2></div></div>
+        <div class="section-head"><h2 id="experience-title">Experience<span class="dot">.</span></h2></div>
         <div class="featured-role">
           <div class="role-heading"><p class="small-label">Jun 2025–present · Boston, MA</p><h3>Athens</h3><p>Full-Stack Software Engineering Intern</p></div>
           <ul class="contributions">
@@ -107,30 +110,105 @@
     </section>
 
     <section class="wrap section about" id="about" aria-labelledby="about-title">
-      <div class="section-head"><div><p class="eyebrow"><span class="rule"></span>Background</p><h2 id="about-title">Education &amp; skills<span class="dot">.</span></h2></div></div>
+      <div class="section-head"><h2 id="about-title">Education &amp; skills<span class="dot">.</span></h2></div>
       <div class="about-grid">
         <div class="education">
-          <p class="small-label">Expected May 2028</p><h3>Boston University</h3>
-          <p class="degree">B.S. in Computer Science</p><p>Minors in Data Science and Statistics · 3.69 GPA</p>
+          <h3>Boston University</h3>
+          <p class="degree">B.S. in Computer Science</p>
+          <p class="minors">Minors in Data Science and Statistics</p>
+          <dl class="academic-facts">
+            <div><dt>Expected graduation</dt><dd><time datetime="2028-05">May 2028</time></dd></div>
+            <div><dt>GPA</dt><dd>3.69</dd></div>
+          </dl>
           <h4>Honors</h4>
           <ul class="plain-list"><li>Boston University Presidential Scholarship</li><li>National Merit Scholarship Finalist</li><li>Upsilon Pi Epsilon computing honor society, member since March 2025</li></ul>
           <h4>Relevant coursework</h4>
-          <ul class="plain-list">
-            <li><strong>Algorithms and theory</strong> &mdash; Analysis of Algorithms, Geometric Algorithms, Theory of Computation, CS Combinatorics</li>
-            <li><strong>Systems and software</strong> &mdash; Computer Systems, Distributed Systems, Database Systems, Software Engineering, Full-Stack App Design &amp; Development</li>
-            <li><strong>AI, data, and probability</strong> &mdash; Artificial Intelligence, Data Science Tools &amp; Applications, Probability in Computing</li>
-            <li><strong>Programming fundamentals</strong> &mdash; Introduction to Computer Science II</li>
+          <ul class="coursework">
+            <li><strong>Algorithms and theory</strong> Analysis of Algorithms, Geometric Algorithms, Theory of Computation, CS Combinatorics</li>
+            <li><strong>Systems and software</strong> Computer Systems, Distributed Systems, Database Systems, Software Engineering, Full-Stack App Design &amp; Development</li>
+            <li><strong>AI, data, and probability</strong> Artificial Intelligence, Data Science Tools &amp; Applications, Probability in Computing</li>
+            <li><strong>Programming fundamentals</strong> Introduction to Computer Science II</li>
           </ul>
         </div>
         <div class="toolkit">
           <h3>Skills</h3>
           <dl>
-            <div><dt>Programming languages</dt><dd>Python, Java, Go, C, JavaScript, TypeScript, SQL, R, assembly</dd></div>
-            <div><dt>Web development</dt><dd>React, Django, Flask, FastAPI, Node.js, REST APIs, HTML, CSS, Fetch API</dd></div>
-            <div><dt>Data &amp; storage</dt><dd>PostgreSQL, MongoDB, ChromaDB, scikit-learn, regression, data modeling, vector search</dd></div>
-            <div><dt>Foundations</dt><dd>Data structures and algorithms, dynamic programming, complexity analysis, object-oriented programming, MVT/MVC design, software development lifecycle</dd></div>
-            <div><dt>Developer tools</dt><dd>CI/CD pipelines, Windows, Linux, Bash, Visual Studio, IntelliJ IDEA, PyCharm, XML, LaTeX, Claude Code, Codex, Cursor</dd></div>
-            <div><dt>Spoken languages</dt><dd>Fluent in English and Cantonese, with limited working proficiency in Mandarin</dd></div>
+            <div>
+              <dt>Programming languages</dt>
+              <dd><ul class="skill-tags">
+                <li>Python</li>
+                <li>Java</li>
+                <li>Go</li>
+                <li>C</li>
+                <li>JavaScript</li>
+                <li>TypeScript</li>
+                <li>SQL</li>
+                <li>R</li>
+                <li>assembly</li>
+              </ul></dd>
+            </div>
+            <div>
+              <dt>Web development</dt>
+              <dd><ul class="skill-tags">
+                <li>React</li>
+                <li>Django</li>
+                <li>Flask</li>
+                <li>FastAPI</li>
+                <li>Node.js</li>
+                <li>REST APIs</li>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>Fetch API</li>
+              </ul></dd>
+            </div>
+            <div>
+              <dt>Data &amp; storage</dt>
+              <dd><ul class="skill-tags">
+                <li>PostgreSQL</li>
+                <li>MongoDB</li>
+                <li>ChromaDB</li>
+                <li>scikit-learn</li>
+                <li>regression</li>
+                <li>data modeling</li>
+                <li>vector search</li>
+              </ul></dd>
+            </div>
+            <div>
+              <dt>Foundations</dt>
+              <dd><ul class="skill-tags">
+                <li>Data structures and algorithms</li>
+                <li>dynamic programming</li>
+                <li>complexity analysis</li>
+                <li>object-oriented programming</li>
+                <li>MVT/MVC design</li>
+                <li>software development lifecycle</li>
+              </ul></dd>
+            </div>
+            <div>
+              <dt>Developer tools</dt>
+              <dd><ul class="skill-tags">
+                <li>CI/CD pipelines</li>
+                <li>Windows</li>
+                <li>Linux</li>
+                <li>Bash</li>
+                <li>Visual Studio</li>
+                <li>IntelliJ IDEA</li>
+                <li>PyCharm</li>
+                <li>XML</li>
+                <li>LaTeX</li>
+                <li>Claude Code</li>
+                <li>Codex</li>
+                <li>Cursor</li>
+              </ul></dd>
+            </div>
+            <div>
+              <dt>Spoken languages</dt>
+              <dd><ul class="skill-tags">
+                <li>English (fluent)</li>
+                <li>Cantonese (fluent)</li>
+                <li>Mandarin (limited working proficiency)</li>
+              </ul></dd>
+            </div>
           </dl>
         </div>
       </div>
@@ -139,7 +217,7 @@
 
   <footer class="footer" id="contact">
     <div class="wrap footer-inner">
-      <div><p class="eyebrow"><span class="rule"></span>Contact</p><h2>Get in touch<span class="dot">.</span></h2></div>
+      <h2>Get in touch<span class="dot">.</span></h2>
       <div class="footer-contact"><a class="email" href="mailto:clemensliwork@gmail.com">clemensliwork@gmail.com</a>
         <div class="footer-links"><a href="https://www.linkedin.com/in/clemens-li">LinkedIn</a><a href="./Resume%20CS.pdf">Résumé (PDF)</a></div>
       </div>
