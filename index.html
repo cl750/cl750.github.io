@@ -9,6 +9,7 @@
   <link rel="icon" href="assets/monogram.png" type="image/png">
   <link rel="stylesheet" href="style.css">
   <script src="carousel.js" defer></script>
+  <script src="interactions.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -16,6 +17,7 @@
     <div class="wrap nav-row">
       <a class="brand" href="#top" aria-label="Clemens Li, home"><span class="monogram" aria-hidden="true">CL</span><span>Clemens Li</span></a>
       <nav aria-label="Main navigation">
+        <span class="nav-indicator" aria-hidden="true"></span>
         <a href="#projects">Projects</a>
         <a href="#experience">Experience</a>
         <a href="#about">Background</a>
@@ -58,7 +60,42 @@
             </div>
           </article>
           <article class="project-card">
-            <div class="project-image tree"><img src="assets/search.webp" width="1120" height="440" alt="A branching search tree with one path highlighted and a pruned branch shown in dashes."></div>
+            <div class="project-image tree">
+              <svg class="search-tree" viewBox="0 0 560 220" role="img" aria-labelledby="tree-title tree-desc">
+                <title id="tree-title">Minimax search with alpha-beta pruning</title>
+                <desc id="tree-desc">The root selects 7 on the left. On the right, a minimizing opponent can force at most 4, so the remaining branch is pruned. The highlighted path traces the selected move to its leaf.</desc>
+                <path class="edge chosen" style="--step:1" d="M280 27 L165 76"/>
+                <path class="edge " style="--step:1" d="M280 27 L395 76"/>
+                <path class="edge chosen" style="--step:2" d="M165 76 L105 127"/>
+                <path class="edge " style="--step:2" d="M165 76 L225 127"/>
+                <path class="edge " style="--step:2" d="M395 76 L335 127"/>
+                <path class="edge pruned" style="--step:2" d="M395 76 L455 127"/>
+                <path class="edge chosen" style="--step:3" d="M105 127 L75 182"/>
+                <path class="edge " style="--step:3" d="M105 127 L135 182"/>
+                <path class="edge " style="--step:3" d="M225 127 L195 182"/>
+                <path class="edge pruned" style="--step:3" d="M225 127 L255 182"/>
+                <path class="edge " style="--step:3" d="M335 127 L305 182"/>
+                <path class="edge " style="--step:3" d="M335 127 L365 182"/>
+                <path class="edge pruned" style="--step:3" d="M455 127 L425 182"/>
+                <path class="edge pruned" style="--step:3" d="M455 127 L485 182"/>
+                <g class="node chosen" style="--step:0" transform="translate(280 27)"><circle r="12"/><text dy=".35em">7</text></g>
+                <g class="node chosen" style="--step:1" transform="translate(165 76)"><circle r="12"/><text dy=".35em">7</text></g>
+                <g class="node " style="--step:1" transform="translate(395 76)"><circle r="12"/><text dy=".35em">≤4</text></g>
+                <g class="node chosen" style="--step:2" transform="translate(105 127)"><circle r="12"/><text dy=".35em">7</text></g>
+                <g class="node " style="--step:2" transform="translate(225 127)"><circle r="12"/><text dy=".35em">≥9</text></g>
+                <g class="node " style="--step:2" transform="translate(335 127)"><circle r="12"/><text dy=".35em">4</text></g>
+                <g class="node pruned" style="--step:2" transform="translate(455 127)"><circle r="12"/><text dy=".35em">×</text></g>
+                <g class="node chosen" style="--step:3" transform="translate(75 182)"><circle r="12"/><text dy=".35em">7</text></g>
+                <g class="node " style="--step:3" transform="translate(135 182)"><circle r="12"/><text dy=".35em">5</text></g>
+                <g class="node " style="--step:3" transform="translate(195 182)"><circle r="12"/><text dy=".35em">9</text></g>
+                <g class="node pruned" style="--step:3" transform="translate(255 182)"><circle r="12"/><text dy=".35em">×</text></g>
+                <g class="node " style="--step:3" transform="translate(305 182)"><circle r="12"/><text dy=".35em">4</text></g>
+                <g class="node " style="--step:3" transform="translate(365 182)"><circle r="12"/><text dy=".35em">3</text></g>
+                <g class="node pruned" style="--step:3" transform="translate(425 182)"><circle r="12"/><text dy=".35em">×</text></g>
+                <g class="node pruned" style="--step:3" transform="translate(485 182)"><circle r="12"/><text dy=".35em">×</text></g>
+              </svg>
+              <button type="button" class="tree-replay" hidden>Trace best move</button>
+            </div>
             <div class="project-body">
               <div class="project-meta"><span>Game AI</span><span>Jan–May 2026</span></div>
               <h3>Adversarial AI</h3>
@@ -72,7 +109,17 @@
               <div class="project-meta"><span>Systems programming</span><span>Apr–May 2024</span></div>
               <h3>Cryptography in C</h3>
               <p>I implemented SHA-256 and Triple DES in C and demonstrated the hashing and encryption pipeline on text and image files.</p>
-              <details class="notes"><summary>Implementation notes</summary><p tabindex="0">I used bitwise operations to process message blocks, implemented padding, and managed the byte buffers for each stage. The encryption routine took the SHA-256 digest as its input.</p></details>
+              <details class="notes"><summary>Implementation notes</summary>
+                <div class="notes-scroll" tabindex="0">
+                  <p>I used bitwise operations to process message blocks, implemented padding, and managed the byte buffers for each stage. The encryption routine took the SHA-256 digest as its input.</p>
+                  <div class="hash-demo" hidden>
+                    <label for="hash-message">Text to hash</label>
+                    <input id="hash-message" type="text" value="abc" autocomplete="off" spellcheck="false">
+                    <label for="hash-result">SHA-256 digest</label>
+                    <output id="hash-result" for="hash-message" aria-live="off"></output>
+                  </div>
+                </div>
+              </details>
             </div>
           </article>
           <article class="project-card">

@@ -43,6 +43,7 @@
     if (slide && ["previous", "next"].includes(slide.dataset.position)) select(slides.indexOf(slide));
   });
   carousel.addEventListener("keydown", event => {
+    if (event.target.closest("input, textarea, select, [contenteditable=true]")) return;
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     event.preventDefault();
