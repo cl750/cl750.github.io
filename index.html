@@ -133,10 +133,32 @@
           </article>
         </div>
         <button type="button" hidden class="carousel-arrow previous" aria-label="Previous project" aria-controls="project-slides">
-          <svg viewBox="0 0 34 34" aria-hidden="true" focusable="false"><polygon points="22 4 9 17 22 30 26 26 17 17 26 8" /></svg>
+          <svg viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="arrow-left-glass" x2=".8" y2="1">
+                <stop stop-color="#525252" stop-opacity=".9"/>
+                <stop offset=".43" stop-color="#888" stop-opacity=".85"/>
+                <stop offset=".52" stop-color="#aaa" stop-opacity=".85"/>
+                <stop offset="1" stop-color="#535353" stop-opacity=".9"/>
+              </linearGradient>
+            </defs>
+            <polygon points="22 4 9 17 22 30 26 26 17 17 26 8" fill="url(#arrow-left-glass)" stroke="#fff" stroke-opacity=".85"/>
+            <polygon class="arrow-shine" points="22 4 9 17 22 30 26 26 17 17 26 8"/>
+          </svg>
         </button>
         <button type="button" hidden class="carousel-arrow next" aria-label="Next project" aria-controls="project-slides">
-          <svg viewBox="0 0 34 34" aria-hidden="true" focusable="false"><polygon points="12 4 25 17 12 30 8 26 17 17 8 8" /></svg>
+          <svg viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="arrow-right-glass" x2=".8" y2="1">
+                <stop stop-color="#525252" stop-opacity=".9"/>
+                <stop offset=".43" stop-color="#888" stop-opacity=".85"/>
+                <stop offset=".52" stop-color="#aaa" stop-opacity=".85"/>
+                <stop offset="1" stop-color="#535353" stop-opacity=".9"/>
+              </linearGradient>
+            </defs>
+            <polygon points="12 4 25 17 12 30 8 26 17 17 8 8" fill="url(#arrow-right-glass)" stroke="#fff" stroke-opacity=".85"/>
+            <polygon class="arrow-shine" points="12 4 25 17 12 30 8 26 17 17 8 8"/>
+          </svg>
         </button>
         <span class="sr-only carousel-announcement" role="status" aria-atomic="true"></span>
       </div>

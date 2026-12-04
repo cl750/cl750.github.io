@@ -190,13 +190,25 @@ strong { font-weight: 650; color: var(--ink); }
   flex-direction: column;
   min-width: 0;
   padding: clamp(1.25rem, 2.8vw, 2.35rem);
-  border: 1px solid color-mix(in srgb, var(--rose) 52%, white);
+  position: relative;
+  isolation: isolate;
+  border: 1px solid rgb(255 255 255 / .72);
   border-radius: 1rem;
-  background: linear-gradient(145deg, #ffffffbd, #f8edf5b3);
+  background: linear-gradient(145deg, #ffffff52, #ffffff26);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 1px #ffffffab, 0 3px 12px #0000000c;
 }
-.toolkit {
-  border-color: color-mix(in srgb, var(--blue) 50%, var(--periwinkle));
-  background: linear-gradient(145deg, #ffffffc7, #eaf1ffc2);
+:is(.education, .toolkit)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(125deg, #fff6, transparent 45%);
+  opacity: 0;
+  transition: opacity .18s ease;
 }
 .about-grid h3 { margin: 0 0 .65rem; }
 .education .degree { font-size: 1.16rem; line-height: 1.4; }
@@ -375,20 +387,15 @@ strong { font-weight: 650; color: var(--ink); }
 .carousel-arrow svg {
   width: 33px;
   height: 33px;
-  fill: #607fa5b8;
-  stroke: #ffffffed;
-  stroke-width: 1px;
   stroke-linejoin: round;
-  filter: drop-shadow(0 2px 2px #263a6066);
-  transition: transform .2s ease, fill .2s ease, filter .2s ease;
+  filter: drop-shadow(0 1px 2px #0003);
 }
-@media (hover: hover) {
-  .carousel-arrow:hover svg {
-    transform: scale(1.12);
-    fill: #789cc4e6;
-    filter: drop-shadow(0 0 3px #ffffffd9) drop-shadow(0 2px 3px #47658780);
-  }
+.arrow-shine { fill: white; opacity: 0; transition: opacity .18s ease; }
+@media (hover: hover) and (pointer: fine) {
+  :is(.education, .toolkit):hover::before { opacity: .54; }
+  .carousel-arrow:hover .arrow-shine { opacity: .16; }
 }
+.carousel-arrow:focus-visible .arrow-shine { opacity: .16; }
 @media (max-width: 690px) {
   .carousel-arrow { width: 44px; height: 44px; }
   .carousel-arrow.previous { left: 0; }
