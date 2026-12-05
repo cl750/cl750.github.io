@@ -1,7 +1,7 @@
 (() => {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
-  const cards = document.querySelectorAll(".project-card, .featured-role");
+  const cards = document.querySelectorAll(".project-card, .featured-role, .education");
   const header = document.querySelector(".masthead");
   const nav = header.querySelector("nav");
   const indicator = nav.querySelector(".nav-indicator");
@@ -25,6 +25,35 @@
 
   if ("IntersectionObserver" in window) {
     let spy;
+    let reveal;
+    let revealInset;
+    const revealItems = document.querySelectorAll([
+      ".hero-copy > *, .hero-portrait, .portrait-ring, .hero .location, .hero .actions a",
+      ".section-art, .heading-dots, .section-head h2, .carousel-arrow, .project-card, .project-image",
+      ".project-meta > *, .project-body > h3, .project-body > p, .notes summary, .notes > p, .notes-scroll, .tree-replay, .hash-demo > *",
+      ".featured-role, .role-heading > *, .contributions > li, .education, .toolkit",
+      ".about-grid h3, .education-program > *, .education h4, .plain-list > li, .coursework > li",
+      ".toolkit dt, .glass-tags > *, .footer-inner h2, .footer-contact a"
+    ].join(", "));
+
+    function observeReveals(inset) {
+      if (inset === revealInset) return;
+      revealInset = inset;
+      reveal?.disconnect();
+      reveal = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          const visible = entry.isIntersecting && (entry.intersectionRatio >= .1 ||
+            entry.intersectionRect.height >= (entry.rootBounds?.height ?? innerHeight) * .5);
+          entry.target.classList.toggle("in-view", visible);
+          if (visible) entry.target.classList.add("has-entered");
+        }
+      }, { rootMargin: `-${inset}px 0px -12px 0px`, threshold: [0, .1] });
+      for (const item of revealItems) {
+        item.classList.add("reveal-item");
+        reveal.observe(item);
+      }
+    }
+
     function positionPill() {
       const boundary = header.getBoundingClientRect().bottom + 40;
       const section = sections.filter(item => item.getBoundingClientRect().top <= boundary).pop();
@@ -42,6 +71,7 @@
     function measure() {
       const height = header.offsetHeight;
       document.documentElement.style.setProperty("--nav-height", height + "px");
+      observeReveals(Math.min(height, Math.floor(innerHeight / 2)));
       const line = Math.min(height + 40, innerHeight - 1);
       spy?.disconnect();
       spy = new IntersectionObserver(positionPill, {
@@ -51,27 +81,9 @@
       positionPill();
     }
     measure();
-    if ("ResizeObserver" in window) new ResizeObserver(measure).observe(nav);
+    if ("ResizeObserver" in window) new ResizeObserver(measure).observe(header);
     window.addEventListener("resize", measure);
     document.fonts?.ready.then(measure);
-
-    const revealTargets = document.querySelectorAll("main > section:not(.intro), footer");
-    const reveal = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        entry.target.classList.toggle("reveal-pending", !entry.isIntersecting);
-      }
-    });
-    for (const section of revealTargets) {
-      if (reduced.matches) continue;
-      section.classList.add("reveal-section", "reveal-pending");
-      reveal.observe(section);
-    }
-    reduced.addEventListener("change", () => {
-      if (reduced.matches) {
-        reveal.disconnect();
-        document.querySelectorAll(".reveal-pending").forEach(el => el.classList.remove("reveal-pending"));
-      }
-    });
   }
 
   const tree = document.querySelector(".tree");

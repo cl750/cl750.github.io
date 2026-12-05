@@ -23,6 +23,7 @@
     const fraction = scrollTop / scrollRange;
     thumb.style.height = size + "px";
     thumb.style.transform = "translateY(" + fraction * travel + "px)";
+    thumb.style.setProperty("--shine-position", fraction * 100 + "%");
     track.setAttribute("aria-valuenow", String(Math.round(fraction * 100)));
   }
 
