@@ -2,7 +2,7 @@
   const root = document.documentElement;
   const track = document.querySelector(".page-scrollbar");
   const thumb = track.querySelector(".scroll-thumb");
-  const coarsePointer = matchMedia("(pointer: coarse)");
+  const forcedColors = matchMedia("(forced-colors: active)");
   let frame = 0;
   let drag = null;
   let scrollRange = 0;
@@ -13,7 +13,7 @@
     const viewport = root.clientHeight;
     const content = document.scrollingElement.scrollHeight;
     scrollRange = Math.max(0, content - viewport);
-    track.hidden = coarsePointer.matches || scrollRange === 0;
+    track.hidden = forcedColors.matches || scrollRange === 0;
     if (track.hidden) return;
 
     const height = track.clientHeight;
@@ -52,11 +52,14 @@
   track.addEventListener("pointermove", event => {
     if (event.pointerId === drag?.id) scrollToPointer(event.clientY);
   });
-  track.addEventListener("lostpointercapture", event => {
+  function finishDrag(event) {
     if (event.pointerId !== drag?.id) return;
     drag = null;
     track.classList.remove("dragging");
-  });
+  }
+  track.addEventListener("pointerup", finishDrag);
+  track.addEventListener("pointercancel", finishDrag);
+  track.addEventListener("lostpointercapture", finishDrag);
 
   // Handle scroll keys locally when the scrollbar itself has keyboard focus.
   track.addEventListener("keydown", event => {
@@ -74,7 +77,7 @@
 
   window.addEventListener("scroll", schedule, { passive: true });
   window.addEventListener("resize", schedule);
-  coarsePointer.addEventListener("change", schedule);
+  forcedColors.addEventListener("change", schedule);
   new ResizeObserver(schedule).observe(document.body, { box: "border-box" });
   root.classList.add("custom-scroll");
   render();

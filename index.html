@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fafbff">
-  <meta name="description" content="Clemens Li is a Boston University computer science student and full-stack engineering intern at Athens. Explore his software projects, engineering experience, and education.">
+  <meta name="description" content="Clemens Li studies computer science at Boston University and builds search tools and interactive notebooks at Athens. Explore his projects in data modeling, game AI, and full-stack development.">
   <title>Clemens Li | Software Engineering Portfolio</title>
   <link rel="icon" href="assets/monogram.png" type="image/png">
   <link rel="stylesheet" href="style.css">
   <script src="carousel.js" defer></script>
   <script src="interactions.js" defer></script>
+  <script src="scrollbar.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -31,11 +32,11 @@
       <div class="wrap hero">
         <div class="hero-copy">
           <h1 id="hero-name">Clemens <em>Li</em><span class="name-period">.</span></h1>
-          <p class="hero-role">Full-stack software engineer</p>
+          <p class="hero-role">Full-stack software engineering intern</p>
           <p class="location"><span class="locator" aria-hidden="true"></span>Brooklyn, NY &middot; Boston, MA</p>
         </div>
         <div class="hero-intro">
-          <p class="lede">I study computer science at Boston University and work as a full-stack engineering intern at Athens, where I develop document search tools and dynamic block-based notebooks.</p>
+          <p class="lede">I study computer science at Boston University. At Athens, I build search tools for documents and AI queries, along with an interactive Python notebook for working with content blocks.</p>
           <div class="actions">
             <a class="button primary" href="#projects">Explore projects</a>
             <a class="button secondary" href="mailto:clemensliwork@gmail.com"><span class="icon-mail" aria-hidden="true"></span>Email me</a>
@@ -53,10 +54,10 @@
           <article class="project-card">
             <div class="project-image city"><img src="assets/city.webp" width="1120" height="440" alt="Illustrated city blocks on an isometric street grid."></div>
             <div class="project-body">
-              <div class="project-meta"><span>Data modeling</span><span>Mar–May 2026</span></div>
+              <div class="project-meta"><span>Data modeling &amp; automation</span><span>Boston, MA · Mar–May 2026</span></div>
               <h3>Real Estate Analytics</h3>
-              <p>I modeled residential property values using historical assessments for more than 100,000 homes in Greater Boston.</p>
-              <details class="notes"><summary>Implementation notes</summary><p tabindex="0">I automated data preparation, engineered features for multivariate regression, and analyzed residuals to identify properties with the largest gaps between assessed and predicted values.</p></details>
+              <p>I used regression to analyze property assessment trends and forecast market changes across more than 100,000 Greater Boston residences.</p>
+              <details class="notes"><summary>Implementation notes</summary><p tabindex="0">I automated the conversion of raw assessment records into structured data for valuation models. I also streamlined record tracking to reduce the processing overhead.</p></details>
             </div>
           </article>
           <article class="project-card">
@@ -97,21 +98,21 @@
               <button type="button" class="tree-replay" hidden>Trace best move</button>
             </div>
             <div class="project-body">
-              <div class="project-meta"><span>Game AI</span><span>Jan–May 2026</span></div>
+              <div class="project-meta"><span>Search-based game agents</span><span>Boston, MA · Jan–May 2026</span></div>
               <h3>Adversarial AI</h3>
               <p>I built a game agent that uses depth-limited minimax to choose the move with the best outcome against an opponent's strongest reply.</p>
-              <details class="notes"><summary>Implementation notes</summary><p tabindex="0">I designed heuristics to score board positions at the search limit and ordered promising moves first so alpha-beta pruning could skip branches that would not change the decision.</p></details>
+              <details class="notes"><summary>Implementation notes</summary><p tabindex="0">I designed heuristics to score board positions at the search limit and ordered promising moves first so alpha-beta pruning could skip unnecessary branches. I managed memory allocations and transitions between game states to keep deeper searches responsive.</p></details>
             </div>
           </article>
           <article class="project-card">
             <div class="project-image cipher"><img src="assets/cipher.webp" width="1120" height="440" alt="A grid of raised tiles marked with binary digits."></div>
             <div class="project-body">
-              <div class="project-meta"><span>Systems programming</span><span>Apr–May 2024</span></div>
-              <h3>Cryptography in C</h3>
-              <p>I implemented SHA-256 and Triple DES in C and demonstrated the hashing and encryption pipeline on text and image files.</p>
+              <div class="project-meta"><span>Algorithm design</span><span>Manhattan, NY · Apr–May 2024</span></div>
+              <h3>Cybersecurity Demonstration</h3>
+              <p>I implemented SHA-256 hashing and Triple DES encryption in C and demonstrated the pipeline live using text and image files.</p>
               <details class="notes"><summary>Implementation notes</summary>
                 <div class="notes-scroll" tabindex="0">
-                  <p>I used bitwise operations to process message blocks, implemented padding, and managed the byte buffers for each stage. The encryption routine took the SHA-256 digest as its input.</p>
+                  <p>I learned bitwise operations and memory management in C to implement SHA-256, then passed each digest to my Triple DES routine for encryption.</p>
                   <div class="hash-demo" hidden>
                     <label for="hash-message">Text to hash</label>
                     <input id="hash-message" type="text" value="abc" autocomplete="off" spellcheck="false">
@@ -125,41 +126,15 @@
           <article class="project-card">
             <div class="project-image app"><img src="assets/apps.webp" width="1120" height="440" alt="An illustration of layered application windows."></div>
             <div class="project-body">
-              <div class="project-meta"><span>Full-stack development</span><span>Sep 2024–present</span></div>
+              <div class="project-meta"><span>Full-stack development</span><span>Boston, MA · Sep 2024–present</span></div>
               <h3>Personal Application Design</h3>
-              <p>I build full-stack applications with React, Node.js, and Python, and automate cross-platform builds and release tests through CI/CD pipelines.</p>
-              <details class="notes"><summary>Implementation notes</summary><p tabindex="0">I use HTML and CSS for the interfaces and the Fetch API to request live data asynchronously. My Python applications expose that data through Flask or FastAPI endpoints.</p></details>
+              <p>I build React applications that fetch live data from backends written in Node.js and Python.</p>
+              <details class="notes"><summary>Implementation notes</summary><p tabindex="0">I build interfaces with HTML and CSS and use the Fetch API for asynchronous requests. GitHub Actions workflows automate cross-platform builds and release testing.</p></details>
             </div>
           </article>
         </div>
-        <button type="button" hidden class="carousel-arrow previous" aria-label="Previous project" aria-controls="project-slides">
-          <svg viewBox="0 0 34 34" aria-hidden="true" focusable="false">
-            <defs>
-              <linearGradient id="arrow-left-glass" x2=".8" y2="1">
-                <stop stop-color="#525252" stop-opacity=".9"/>
-                <stop offset=".43" stop-color="#888" stop-opacity=".85"/>
-                <stop offset=".52" stop-color="#aaa" stop-opacity=".85"/>
-                <stop offset="1" stop-color="#535353" stop-opacity=".9"/>
-              </linearGradient>
-            </defs>
-            <polygon points="22 4 9 17 22 30 26 26 17 17 26 8" fill="url(#arrow-left-glass)" stroke="#fff" stroke-opacity=".85"/>
-            <polygon class="arrow-shine" points="22 4 9 17 22 30 26 26 17 17 26 8"/>
-          </svg>
-        </button>
-        <button type="button" hidden class="carousel-arrow next" aria-label="Next project" aria-controls="project-slides">
-          <svg viewBox="0 0 34 34" aria-hidden="true" focusable="false">
-            <defs>
-              <linearGradient id="arrow-right-glass" x2=".8" y2="1">
-                <stop stop-color="#525252" stop-opacity=".9"/>
-                <stop offset=".43" stop-color="#888" stop-opacity=".85"/>
-                <stop offset=".52" stop-color="#aaa" stop-opacity=".85"/>
-                <stop offset="1" stop-color="#535353" stop-opacity=".9"/>
-              </linearGradient>
-            </defs>
-            <polygon points="12 4 25 17 12 30 8 26 17 17 8 8" fill="url(#arrow-right-glass)" stroke="#fff" stroke-opacity=".85"/>
-            <polygon class="arrow-shine" points="12 4 25 17 12 30 8 26 17 17 8 8"/>
-          </svg>
-        </button>
+        <button type="button" hidden class="carousel-arrow previous" aria-label="Previous project" aria-controls="project-slides"></button>
+        <button type="button" hidden class="carousel-arrow next" aria-label="Next project" aria-controls="project-slides"></button>
         <span class="sr-only carousel-announcement" role="status" aria-atomic="true"></span>
       </div>
     </section>
@@ -171,8 +146,8 @@
           <div class="role-heading"><p class="small-label">Jun 2025–present · Boston, MA</p><h3>Athens</h3><p>Full-Stack Software Engineering Intern</p></div>
           <ul class="contributions">
             <li>Built a multi-layer cache for documents and AI queries, using vector similarity in ChromaDB to retrieve relevant results.</li>
-            <li>Developed the React and TypeScript interface and backend logic for recognizing user commands.</li>
-            <li>Redesigned the PostgreSQL schema to support editable content blocks and built the Python notebook around that model.</li>
+            <li>Developed the frontend and backend of a user command recognition pipeline with React and TypeScript.</li>
+            <li>Restructured the PostgreSQL schema and built an interactive, block-based notebook in Python around the new data model.</li>
           </ul>
         </div>
       </div>
@@ -183,99 +158,91 @@
       <div class="about-grid">
         <div class="education">
           <h3>Boston University</h3>
-          <p class="degree">B.S. in Computer Science</p>
-          <p class="minors">Minors in Data Science and Statistics</p>
-          <dl class="academic-facts">
+          <div class="education-program">
+            <p class="degree">B.S. in Computer Science</p>
+            <p class="minors">Minors in Data Science and Statistics</p>
+          </div>
+          <dl class="academic-facts glass-tags">
             <div><dt>Expected graduation</dt><dd><time datetime="2028-05">May 2028</time></dd></div>
             <div><dt>GPA</dt><dd>3.69</dd></div>
           </dl>
-          <h4>Honors</h4>
-          <ul class="plain-list"><li>Boston University Presidential Scholarship</li><li>National Merit Scholarship Finalist</li><li>Upsilon Pi Epsilon computing honor society, member since March 2025</li></ul>
+          <h4>Honors &amp; membership</h4>
+          <ul class="plain-list">
+            <li>BU Presidential Scholarship/National Merit Scholarship Finalist</li>
+            <li>Member of Upsilon Pi Epsilon, the International Honor Society for Computing &amp; Information Disciplines, since March 2025</li>
+          </ul>
           <h4>Relevant coursework</h4>
           <ul class="coursework">
             <li><strong>Algorithms and theory</strong> Analysis of Algorithms, Geometric Algorithms, Theory of Computation, CS Combinatorics</li>
             <li><strong>Systems and software</strong> Computer Systems, Distributed Systems, Database Systems, Software Engineering, Full-Stack App Design &amp; Development</li>
-            <li><strong>AI, data, and probability</strong> Artificial Intelligence, Data Science Tools &amp; Applications, Probability in Computing</li>
+            <li><strong>AI, data, and probability</strong> Introduction to Artificial Intelligence, Data Science Tools &amp; Applications, Probability in Computing</li>
             <li><strong>Programming fundamentals</strong> Introduction to Computer Science II</li>
           </ul>
         </div>
         <div class="toolkit">
-          <h3>Skills</h3>
+          <h3>Skills &amp; Interests</h3>
           <dl>
             <div>
-              <dt>Programming languages</dt>
-              <dd><ul class="skill-tags">
+              <dt>Languages</dt>
+              <dd><ul class="glass-tags">
                 <li>Python</li>
                 <li>Java</li>
-                <li>Go</li>
-                <li>C</li>
-                <li>JavaScript</li>
                 <li>TypeScript</li>
-                <li>SQL</li>
-                <li>R</li>
-                <li>assembly</li>
-              </ul></dd>
-            </div>
-            <div>
-              <dt>Web development</dt>
-              <dd><ul class="skill-tags">
-                <li>React</li>
-                <li>Django</li>
-                <li>Flask</li>
-                <li>FastAPI</li>
-                <li>Node.js</li>
-                <li>REST APIs</li>
+                <li>JavaScript</li>
+                <li>Golang</li>
+                <li>C</li>
+                <li>C#</li>
                 <li>HTML</li>
                 <li>CSS</li>
-                <li>Fetch API</li>
+                <li>SQL</li>
+                <li>XML</li>
+                <li>MQL</li>
+                <li>Assembly</li>
+                <li>LaTeX</li>
+                <li>R</li>
+                <li>XAML</li>
               </ul></dd>
             </div>
             <div>
-              <dt>Data &amp; storage</dt>
-              <dd><ul class="skill-tags">
+              <dt>Frameworks/Databases</dt>
+              <dd><ul class="glass-tags">
+                <li>React</li>
+                <li>React Native</li>
+                <li>Django</li>
+                <li>Django REST Framework</li>
+                <li>Node.js</li>
                 <li>PostgreSQL</li>
                 <li>MongoDB</li>
                 <li>ChromaDB</li>
-                <li>scikit-learn</li>
-                <li>regression</li>
-                <li>data modeling</li>
-                <li>vector search</li>
               </ul></dd>
             </div>
             <div>
-              <dt>Foundations</dt>
-              <dd><ul class="skill-tags">
-                <li>Data structures and algorithms</li>
-                <li>dynamic programming</li>
-                <li>complexity analysis</li>
-                <li>object-oriented programming</li>
-                <li>MVT/MVC design</li>
-                <li>software development lifecycle</li>
+              <dt>Concepts</dt>
+              <dd><ul class="glass-tags">
+                <li>Dynamic Programming</li>
+                <li>Data Structures &amp; Algorithms</li>
+                <li>Time/Space Complexity Analysis</li>
+                <li>Database Management</li>
+                <li>Object-Oriented Programming</li>
+                <li>Data Modeling</li>
+                <li>MVT/MVC Application Design</li>
+                <li>RESTful API Design</li>
+                <li>SDLC</li>
+                <li>Machine Learning</li>
               </ul></dd>
             </div>
             <div>
-              <dt>Developer tools</dt>
-              <dd><ul class="skill-tags">
-                <li>CI/CD pipelines</li>
-                <li>Windows</li>
-                <li>Linux</li>
-                <li>Bash</li>
-                <li>Visual Studio</li>
-                <li>IntelliJ IDEA</li>
-                <li>PyCharm</li>
-                <li>XML</li>
-                <li>LaTeX</li>
-                <li>Claude Code</li>
+              <dt>Tools</dt>
+              <dd><ul class="glass-tags">
+                <li>Git</li>
+                <li>GitHub Actions</li>
+                <li>Windows/Linux/Bash CLI</li>
+                <li>VS/VS Code</li>
+                <li>AI-Assisted R/Cv</li>
+                <li>Claude</li>
                 <li>Codex</li>
                 <li>Cursor</li>
-              </ul></dd>
-            </div>
-            <div>
-              <dt>Spoken languages</dt>
-              <dd><ul class="skill-tags">
-                <li>English (fluent)</li>
-                <li>Cantonese (fluent)</li>
-                <li>Mandarin (limited working proficiency)</li>
+                <li>GitHub Copilot</li>
               </ul></dd>
             </div>
           </dl>
@@ -288,9 +255,13 @@
     <div class="wrap footer-inner">
       <h2>Get in touch<span class="dot">.</span></h2>
       <div class="footer-contact"><a class="email" href="mailto:clemensliwork@gmail.com">clemensliwork@gmail.com</a>
-        <div class="footer-links"><a href="https://www.linkedin.com/in/clemens-li">LinkedIn</a><a href="./Resume%20CS.pdf">Résumé (PDF)</a></div>
+        <div class="footer-links"><a href="tel:+19175436636">(917) 543-6636</a><a href="https://www.linkedin.com/in/clemens-li">LinkedIn</a><a href="./Resume%20CS.pdf">Résumé (PDF)</a></div>
       </div>
     </div>
   </footer>
+  <div class="page-scrollbar" role="scrollbar" aria-label="Page scroll position" aria-controls="top"
+       aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0" hidden>
+    <span class="scroll-thumb" aria-hidden="true"></span>
+  </div>
 </body>
 </html>

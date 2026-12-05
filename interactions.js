@@ -55,15 +55,14 @@
     window.addEventListener("resize", measure);
     document.fonts?.ready.then(measure);
 
+    const revealTargets = document.querySelectorAll("main > section:not(.intro), footer");
     const reveal = new IntersectionObserver(entries => {
       for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.remove("reveal-pending");
-        reveal.unobserve(entry.target);
+        entry.target.classList.toggle("reveal-pending", !entry.isIntersecting);
       }
     });
-    for (const section of document.querySelectorAll("main > section, footer")) {
-      if (reduced.matches || section.getBoundingClientRect().top < innerHeight) continue;
+    for (const section of revealTargets) {
+      if (reduced.matches) continue;
       section.classList.add("reveal-section", "reveal-pending");
       reveal.observe(section);
     }
