@@ -1,27 +1,34 @@
 (() => {
   const root = document.documentElement;
   const track = document.querySelector(".page-scrollbar");
+  // Older browsers scrub the same paused tint animation with the scrollbar.
+  const tintEffects = CSS.supports("animation-timeline: scroll(root block)") ? [] :
+    [...document.querySelectorAll(".wave-band")].flatMap(band => band.getAnimations())
+      .filter(effect => effect.animationName === "wave-tint");
   const thumb = track.querySelector(".scroll-thumb");
   const forcedColors = matchMedia("(forced-colors: active)");
   let frame = 0;
   let drag = null;
   let scrollRange = 0;
   let travel = 0;
+  let needsMeasure = true;
 
   function render() {
     frame = 0;
-    const viewport = root.clientHeight;
-    const content = document.scrollingElement.scrollHeight;
-    scrollRange = Math.max(0, content - viewport);
-    track.hidden = forcedColors.matches || scrollRange === 0;
+    if (needsMeasure) {
+      needsMeasure = false;
+      const viewport = root.clientHeight;
+      const content = document.scrollingElement.scrollHeight;
+      scrollRange = Math.max(0, content - viewport);
+      track.hidden = forcedColors.matches || scrollRange === 0;
+      const height = track.clientHeight;
+      const size = Math.min(height, Math.max(24, height * viewport / content));
+      travel = height - size;
+      thumb.style.height = size + "px";
+    }
+    const fraction = scrollRange ? Math.max(0, Math.min(1, window.scrollY / scrollRange)) : 0;
+    for (const effect of tintEffects) effect.currentTime = fraction * 1000;
     if (track.hidden) return;
-
-    const height = track.clientHeight;
-    const size = Math.min(height, Math.max(24, height * viewport / content));
-    travel = height - size;
-    const scrollTop = Math.max(0, Math.min(scrollRange, window.scrollY));
-    const fraction = scrollTop / scrollRange;
-    thumb.style.height = size + "px";
     thumb.style.transform = "translateY(" + fraction * travel + "px)";
     thumb.style.setProperty("--shine-position", fraction * 100 + "%");
     track.setAttribute("aria-valuenow", String(Math.round(fraction * 100)));
@@ -29,6 +36,11 @@
 
   function schedule() {
     if (!frame) frame = requestAnimationFrame(render);
+  }
+
+  function scheduleMeasure() {
+    needsMeasure = true;
+    schedule();
   }
 
   function scrollToPointer(clientY) {
@@ -77,9 +89,9 @@
   });
 
   window.addEventListener("scroll", schedule, { passive: true });
-  window.addEventListener("resize", schedule);
-  forcedColors.addEventListener("change", schedule);
-  new ResizeObserver(schedule).observe(document.body, { box: "border-box" });
+  window.addEventListener("resize", scheduleMeasure);
+  forcedColors.addEventListener("change", scheduleMeasure);
+  new ResizeObserver(scheduleMeasure).observe(document.body, { box: "border-box" });
   root.classList.add("custom-scroll");
   render();
 })();

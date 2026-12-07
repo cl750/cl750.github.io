@@ -13,6 +13,33 @@
   <script src="scrollbar.js" defer></script>
 </head>
 <body id="top">
+  <div class="background-waves" aria-hidden="true">
+    <div class="wave-band">
+      <svg class="wave-strip" viewBox="0 0 1920 190" preserveAspectRatio="none" focusable="false">
+        <defs>
+          <g id="wave-dots" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-dasharray=".01 .99">
+            <path opacity="0.48" pathLength="180" d="M0 69 C80 37 148 0 240 0 S400 37 480 69 S625 114 720 114 S880 101 960 69"/>
+            <path opacity="0.61" pathLength="180" d="M0 73 C80 41 148 7 240 7 S400 41 480 73 S625 122 720 122 S880 105 960 73"/>
+            <path opacity="0.74" pathLength="180" d="M0 77 C80 45 148 14 240 14 S400 45 480 77 S625 130 720 130 S880 109 960 77"/>
+            <path opacity="0.87" pathLength="180" d="M0 81 C80 49 148 21 240 21 S400 49 480 81 S625 138 720 138 S880 113 960 81"/>
+            <path opacity="1.00" pathLength="180" d="M0 85 C80 53 148 28 240 28 S400 53 480 85 S625 146 720 146 S880 117 960 85"/>
+            <path opacity="0.87" pathLength="180" d="M0 89 C80 57 148 35 240 35 S400 57 480 89 S625 154 720 154 S880 121 960 89"/>
+            <path opacity="0.74" pathLength="180" d="M0 93 C80 61 148 42 240 42 S400 61 480 93 S625 162 720 162 S880 125 960 93"/>
+            <path opacity="0.61" pathLength="180" d="M0 97 C80 65 148 49 240 49 S400 65 480 97 S625 170 720 170 S880 129 960 97"/>
+            <path opacity="0.48" pathLength="180" d="M0 101 C80 69 148 56 240 56 S400 69 480 101 S625 178 720 178 S880 133 960 101"/>
+          </g>
+        </defs>
+        <use href="#wave-dots"/>
+        <use href="#wave-dots" x="960"/>
+      </svg>
+    </div>
+    <div class="wave-band">
+      <svg class="wave-strip" viewBox="0 0 1920 190" preserveAspectRatio="none" focusable="false">
+        <use href="#wave-dots"/>
+        <use href="#wave-dots" x="960"/>
+      </svg>
+    </div>
+  </div>
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead">
     <div class="wrap nav-row">
@@ -29,14 +56,14 @@
 
   <main id="main">
     <section class="intro" aria-labelledby="hero-name">
-      <span class="section-art" aria-hidden="true"></span>
+
+
       <div class="wrap hero">
         <div class="hero-copy">
           <h1 id="hero-name">Clemens <em>Li</em><span class="name-period">.</span></h1>
           <p class="hero-role">Full-stack software engineering intern</p>
         </div>
         <div class="portrait-frame">
-          <span class="portrait-ring" aria-hidden="true"></span>
           <img class="hero-portrait" src="assets/portrait.jpg" width="432" height="432" alt="Portrait of Clemens Li">
         </div>
         <p class="location"><span class="locator" aria-hidden="true"></span>Brooklyn, NY &middot; Boston, MA</p>
@@ -47,9 +74,10 @@
     </section>
 
     <section class="work section" id="projects" aria-labelledby="projects-title">
-      <span class="section-art" aria-hidden="true"></span>
+
+
       <div class="wrap section-head">
-        <h2 id="projects-title">Selected projects<span class="dot">.</span></h2><span class="heading-dots" aria-hidden="true"></span>
+        <h2 id="projects-title">Selected projects<span class="dot">.</span></h2>
       </div>
       <div data-carousel role="region" aria-labelledby="projects-title">
         <div class="project-grid carousel-track" id="project-slides">
@@ -142,9 +170,10 @@
     </section>
 
     <section class="experience-section" id="experience" aria-labelledby="experience-title">
-      <span class="section-art" aria-hidden="true"></span>
+
+
       <div class="wrap section">
-        <div class="section-head"><h2 id="experience-title">Experience<span class="dot">.</span></h2><span class="heading-dots" aria-hidden="true"></span></div>
+        <div class="section-head"><h2 id="experience-title">Experience<span class="dot">.</span></h2></div>
         <div class="featured-role">
           <div class="role-heading"><p class="small-label">Jun 2025–present · Boston, MA</p><h3>Athens</h3><p>Full-Stack Software Engineering Intern</p></div>
           <ul class="contributions">
@@ -157,7 +186,10 @@
     </section>
 
     <section class="wrap section about" id="about" aria-labelledby="about-title">
-      <div class="section-head"><h2 id="about-title">Education &amp; skills<span class="dot">.</span></h2><span class="heading-dots" aria-hidden="true"></span></div>
+
+
+
+      <div class="section-head"><h2 id="about-title">Education &amp; skills<span class="dot">.</span></h2></div>
       <div class="about-grid">
         <div class="education">
           <h3>Boston University</h3>
@@ -255,7 +287,8 @@
   </main>
 
   <footer class="footer" id="contact">
-    <span class="section-art" aria-hidden="true"></span>
+
+
     <div class="wrap footer-inner">
       <h2>Get in touch<span class="dot">.</span></h2>
       <div class="footer-contact"><a class="email" href="mailto:clemensliwork@gmail.com">clemensliwork@gmail.com</a>

@@ -129,14 +129,7 @@ nav a { min-height: 40px; padding: .45rem .95rem; font-size: .9rem; font-weight:
   container-type: size;
   isolation: isolate;
 }
-.hero-portrait, .portrait-ring { grid-area: 1 / 1; width: min(100cqh, 100cqw); aspect-ratio: 1; height: auto; }
-.portrait-ring {
-  z-index: -1;
-  border: 1px solid rgb(132 101 151 / 38%);
-  border-radius: 50%;
-  transform: rotate(-28deg) scale(1.28, .82);
-  pointer-events: none;
-}
+.hero-portrait { grid-area: 1 / 1; width: min(100cqh, 100cqw); aspect-ratio: 1; height: auto; }
 .location, .small-label, .project-meta { font-family: var(--mono); }
 .location { gap: .72rem; font-size: .775rem; font-weight: 600; letter-spacing: .12em; line-height: 1.5; }
 .location { margin-top: .85rem; color: #415569; }
@@ -152,80 +145,6 @@ h1 em { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter
 .icon-mail::after { position: absolute; content: ""; left: 2px; top: -5px; width: 8px; height: 8px; border: solid currentColor; border-width: 0 1.3px 1.3px 0; transform: rotate(45deg); }
 .section { padding-block: clamp(2rem, 3.3vw, 3.5rem); }
 .section-head { justify-content: space-between; align-items: flex-end; column-gap: 1.5rem; margin-bottom: 1.8rem; }
-/* Static linework sits in the gaps between the content blocks. */
-.intro, .work, .experience-section, .about, .footer { position: relative; }
-.intro > .section-art, .work > .section-art, .experience-section > .section-art, .about > .section-art, .footer > .section-art {
-  position: absolute;
-  pointer-events: none;
-}
-.intro > .section-art, .footer > .section-art {
-  width: clamp(4rem, 10vw, 9rem);
-  height: 3rem;
-  color: #788bab;
-  background:
-    radial-gradient(circle at 12% 72%, currentColor 2px, transparent 2.8px),
-    radial-gradient(circle at 54% 46%, currentColor 1.5px, transparent 2.3px),
-    radial-gradient(circle at 88% 25%, currentColor 2.5px, transparent 3.3px),
-    linear-gradient(to bottom right, transparent 49%, currentColor 50%, transparent 51%) center / 76% 47% no-repeat;
-  opacity: .55;
-}
-.intro > .section-art { left: 58%; top: 49%; }
-.footer > .section-art { left: 48%; top: 40%; transform: rotate(18deg); }
-.work > .section-art, .experience-section > .section-art, .about > .section-art {
-  width: clamp(5rem, 15vw, 13rem);
-  height: clamp(1.5rem, 3vw, 2.5rem);
-}
-.work > .section-art {
-  right: 24%;
-  top: .6rem;
-  color: #86a8c075;
-  transform: rotate(-8deg);
-  background: repeating-linear-gradient(135deg, transparent 0 8px, currentColor 8.5px 9px, transparent 9.5px 18px);
-  mask-image: linear-gradient(90deg, transparent, black 32%, black 68%, transparent);
-}
-.experience-section > .section-art {
-  left: 13%;
-  top: .5rem;
-  color: #9389b085;
-  background:
-    radial-gradient(circle at 10% 72%, currentColor 2px, transparent 2.8px),
-    radial-gradient(circle at 50% 28%, currentColor 2px, transparent 2.8px),
-    radial-gradient(circle at 90% 68%, currentColor 2px, transparent 2.8px),
-    linear-gradient(155deg, transparent 28%, currentColor 29%, transparent 30%) left / 50% 100% no-repeat,
-    linear-gradient(20deg, transparent 48%, currentColor 49%, transparent 50%) right / 50% 100% no-repeat;
-}
-@media (max-width: 690px) {
-  .intro > .section-art { left: 46%; top: .2rem; height: 1.4rem; }
-  .footer > .section-art { left: auto; right: 7%; top: .5rem; }
-}
-/* Fading dot fields along the open edge of the section headings. */
-.heading-dots {
-  flex: 0 1 clamp(2rem, 12vw, 9rem);
-  height: 1.7rem;
-  align-self: center;
-  background: radial-gradient(circle, rgb(117 99 150 / 48%) 1px, transparent 1.5px) 0 0 / 9px 9px;
-  mask-image: linear-gradient(90deg, transparent, black);
-  pointer-events: none;
-}
-.work .heading-dots {
-  background: radial-gradient(circle, rgb(117 99 150 / 42%) 1px, transparent 1.5px) 0 0 / 9px 9px;
-  mask-image: linear-gradient(90deg, transparent, black);
-}
-.experience-section .heading-dots {
-  height: 1px;
-  background:
-    radial-gradient(circle, #9389b0 2px, transparent 2.8px) 35% center / 8px 8px no-repeat,
-    radial-gradient(circle, #9389b0 2px, transparent 2.8px) 72% center / 8px 8px no-repeat,
-    linear-gradient(90deg, transparent, #9389b080 18%, #9389b080 82%, transparent);
-}
-.about .heading-dots {
-  background: repeating-linear-gradient(135deg, transparent 0 5px, #ad83a466 5.5px 6.5px, transparent 7px 12px);
-  mask-image: linear-gradient(90deg, transparent, black);
-}
-@media (max-width: 540px) {
-  .heading-dots { display: none; }
-}
-
 h2 { font-size: clamp(2.45rem, 4.2vw, 3.75rem); letter-spacing: -.06em; font-weight: 600; }
 .dot { color: #946180; }
 .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.7rem; align-items: start; }
@@ -549,6 +468,57 @@ strong { font-weight: 650; color: var(--ink); }
 }
 /* A tiled texture beneath the content avoids filtering an entire viewport. */
 body { isolation: isolate; }
+body > main, body > footer { position: relative; z-index: 1; }
+.background-waves {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.wave-band {
+  position: absolute;
+  inset-inline: 0;
+  top: 12%;
+  animation: wave-tint 1s linear both paused;
+  height: clamp(7rem, 23vh, 14rem);
+  overflow: hidden;
+}
+.wave-band + .wave-band {
+  top: 63%;
+  transform: scaleY(-1);
+}
+.wave-strip {
+  display: block;
+  width: max(200%, 84rem);
+  max-width: none;
+  height: 100%;
+  stroke: #719ebc;
+  stroke: color-mix(in srgb, var(--blue) 60%, var(--muted));
+  opacity: .78;
+  animation: wave-travel 32s linear infinite;
+}
+.wave-band + .wave-band .wave-strip {
+  animation-direction: reverse;
+  animation-duration: 39s;
+  animation-delay: -11s;
+}
+/* Tint the painted band as one layer while the strip travels independently. */
+@keyframes wave-tint {
+  0% { filter: hue-rotate(0deg) saturate(1) brightness(1); }
+  46% { filter: hue-rotate(22deg) saturate(.478) brightness(1.115); }
+  100% { filter: hue-rotate(70.5deg) saturate(.415) brightness(1.053); }
+}
+@supports (animation-timeline: scroll(root block)) {
+  .wave-band {
+    animation-duration: auto;
+    animation-play-state: running;
+    animation-timeline: scroll(root block);
+  }
+}
+@keyframes wave-travel {
+  to { transform: translateX(-50%); }
+}
 body::before {
   content: "";
   position: fixed;
@@ -644,23 +614,12 @@ nav { position: relative; isolation: isolate; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .lit:hover::after, .lit:hover > .glass-edge { opacity: 1; }
 }
-@keyframes content-exit {
-  from { opacity: var(--entry-opacity, 1); translate: none; }
-  to { opacity: 0; translate: 0 5px; }
-}
-@keyframes content-enter {
-  from { opacity: 0; translate: var(--entry-x, 0px) var(--entry-y, min(10px, 10%)); }
-  to { opacity: var(--entry-opacity, 1); translate: none; }
+@keyframes masthead-enter {
+  from { opacity: 0; translate: 0 -5px; }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
+  .masthead :is(.brand, nav a) { animation: masthead-enter .4s ease-out backwards; }
   .reveal-item:not(.in-view) { opacity: 0; }
-  .reveal-item.has-entered:not(.in-view) { animation: content-exit .22s ease-out both; }
-  .section-art, .heading-dots, .portrait-ring { --entry-x: 7px; --entry-y: 0px; --entry-delay: 65ms; --entry-duration: .65s; }
-  :is(.intro, .footer) > .section-art { --entry-opacity: .55; }
-  .masthead :is(.brand, nav a) { animation: content-enter .4s ease-out backwards; }
-  .reveal-item.in-view {
-    animation: content-enter var(--entry-duration, .5s) cubic-bezier(.22,.75,.27,1) var(--entry-delay, 0ms) backwards;
-  }
   .reveal-item:focus-within { opacity: 1 !important; translate: none !important; }
   .hero-role { --entry-delay: 55ms; }
   .hero .location { --entry-delay: 100ms; }
@@ -703,7 +662,8 @@ nav { position: relative; isolation: isolate; }
 .hash-demo input:focus-visible, .tree-replay:focus-visible, .notes-scroll:focus-visible { outline: 2px solid #39779a; outline-offset: -2px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { transition: none !important; animation: none !important; }
+  *, *::before, *::after { transition: none !important; }
+  *:not(.wave-strip, .wave-band), *::before, *::after { animation: none !important; }
   .carousel-slide[data-position="active"] > :first-child:hover { transform: none; }
   .glass-tags > *, .carousel-arrow::before, .carousel-arrow::after { scale: none; }
 }

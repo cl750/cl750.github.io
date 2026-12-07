@@ -28,31 +28,69 @@
     let reveal;
     let revealInset;
     const revealItems = document.querySelectorAll([
-      ".hero-copy > *, .hero-portrait, .portrait-ring, .hero .location, .hero .actions a",
-      ".section-art, .heading-dots, .section-head h2, .carousel-arrow, .project-card, .project-image",
+      ".hero-copy > *, .hero-portrait, .hero .location, .hero .actions a",
+      ".section-head h2, .carousel-arrow, .project-card, .project-image",
       ".project-meta > *, .project-body > h3, .project-body > p, .notes summary, .notes > p, .notes-scroll, .tree-replay, .hash-demo > *",
       ".featured-role, .role-heading > *, .contributions > li, .education, .toolkit",
       ".about-grid h3, .education-program > *, .education h4, .plain-list > li, .coursework > li",
       ".toolkit dt, .glass-tags > *, .footer-inner h2, .footer-contact a"
     ].join(", "));
 
+    const effects = new Map();
+    function updateReveal(item, visible) {
+      if (item.classList.contains("in-view") === visible) return;
+      item.classList.toggle("in-view", visible);
+      let effect = effects.get(item);
+      if (!effect) {
+        const style = getComputedStyle(item);
+        const offset = name => style.getPropertyValue(name).trim() || "0px";
+        const x = offset("--entry-x");
+        const y = style.getPropertyValue("--entry-y").trim() || "7px";
+        const delay = parseFloat(style.getPropertyValue("--entry-delay")) || 0;
+        effect = item.animate([
+          { opacity: 0, translate: x + " " + y },
+          { opacity: 1, translate: "0px 0px" }
+        ], {
+          duration: (parseFloat(style.getPropertyValue("--entry-duration")) || .46) * 1000,
+          delay, easing: "cubic-bezier(.25,.7,.3,1)", fill: "both"
+        });
+        effect.pause();
+        effect.currentTime = visible ? 0 : effect.effect.getComputedTiming().endTime;
+        effect.onfinish = () => {
+          effects.delete(item);
+          effect.cancel();
+        };
+        effects.set(item, effect);
+      }
+      effect.playbackRate = visible ? 1 : -1.8;
+      // play() restarts a finished animation at the opposite end. Keep hidden
+      // elements at zero until their first entry.
+      const end = effect.effect.getComputedTiming().endTime;
+      if (visible ? effect.currentTime < end : effect.currentTime > 0) effect.play();
+    }
+
     function observeReveals(inset) {
       if (inset === revealInset) return;
       revealInset = inset;
       reveal?.disconnect();
+      if (reduced.matches || !Element.prototype.animate) {
+        for (const effect of effects.values()) effect.cancel();
+        effects.clear();
+        return;
+      }
       reveal = new IntersectionObserver(entries => {
-        for (const entry of entries) {
-          const visible = entry.isIntersecting && (entry.intersectionRatio >= .1 ||
-            entry.intersectionRect.height >= (entry.rootBounds?.height ?? innerHeight) * .5);
-          entry.target.classList.toggle("in-view", visible);
-          if (visible) entry.target.classList.add("has-entered");
-        }
-      }, { rootMargin: `-${inset}px 0px -12px 0px`, threshold: [0, .1] });
+        for (const entry of entries) updateReveal(entry.target, entry.isIntersecting);
+      }, { rootMargin: `-${inset + 8}px 0px -28px 0px` });
       for (const item of revealItems) {
         item.classList.add("reveal-item");
         reveal.observe(item);
       }
     }
+    reduced.addEventListener("change", () => {
+      const inset = revealInset;
+      revealInset = undefined;
+      observeReveals(inset);
+    });
 
     function positionPill() {
       const boundary = header.getBoundingClientRect().bottom + 40;
