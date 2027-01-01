@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fafbff">
-  <meta name="description" content="Clemens Li studies computer science at Boston University and builds search tools and interactive notebooks at Athens. Explore his projects in data modeling, game AI, and full-stack development.">
+  <meta name="description" content="Clemens Li studies computer science at Boston University. Explore his internship at Athens AI and projects in property valuation, Monte Carlo search, cryptography, and web development.">
   <title>Clemens Li | Software Engineering Portfolio</title>
   <link rel="icon" href="assets/monogram.png" type="image/png">
   <link rel="stylesheet" href="style.css">
@@ -49,7 +49,7 @@
         <a href="#projects">Projects</a>
         <a href="#experience">Experience</a>
         <a href="#about">Background</a>
-        <a class="resume-link" href="./Resume%20CS%20New.pdf"><span class="icon-file" aria-hidden="true"></span>Résumé</a>
+        <a class="resume-link" href="./Resume%20CS.pdf"><span class="icon-file" aria-hidden="true"></span>Résumé</a>
       </nav>
     </div>
   </header>
@@ -61,7 +61,7 @@
       <div class="wrap hero">
         <div class="hero-copy">
           <h1 id="hero-name">Clemens <em>Li</em><span class="name-period">.</span></h1>
-          <p class="hero-role">Full-stack software engineering intern</p>
+          <p class="hero-role">Computer science student at Boston University</p>
         </div>
         <div class="portrait-frame">
           <img class="hero-portrait" src="assets/portrait.jpg" width="432" height="432" alt="Portrait of Clemens Li">
@@ -84,65 +84,65 @@
           <article class="project-card">
             <div class="project-image city"><img src="assets/city.webp" width="1120" height="440" alt="Illustrated city blocks on an isometric street grid."></div>
             <div class="project-body">
-              <div class="project-meta"><span>Data modeling &amp; automation</span><span>Boston, MA · Mar–May 2026</span></div>
+              <div class="project-meta"><span>Property valuation in Python</span><span>Boston, MA · Mar–May 2026</span></div>
               <h3>Real Estate Analytics</h3>
-              <p>I used regression to analyze property assessment trends and forecast market changes across more than 100,000 Greater Boston residences.</p>
-              <details class="notes"><summary>Implementation notes</summary><p tabindex="0">I automated the conversion of raw assessment records into structured data for valuation models. I also streamlined record tracking to reduce the processing overhead.</p></details>
+              <p>The valuation model achieved a 10.79% mean absolute percentage error, within 4 percentage points of Zillow&rsquo;s benchmark range for active listings.</p>
+              <details class="notes"><summary>Implementation notes</summary><p tabindex="0">Random forest models used 16 features from 136,581 Greater Boston homes across four price tiers. Five-fold cross-validation yielded an R&sup2; of 0.868 with less than 0.5% variation across folds.</p></details>
             </div>
           </article>
           <article class="project-card">
             <div class="project-image tree">
               <svg class="search-tree" viewBox="0 0 560 220" role="img" aria-labelledby="tree-title tree-desc">
-                <title id="tree-title">Minimax search with alpha-beta pruning</title>
-                <desc id="tree-desc">The root selects 7 on the left. On the right, a minimizing opponent can force at most 4, so the remaining branch is pruned. The highlighted path traces the selected move to its leaf.</desc>
+                <title id="tree-title">Illustrative Monte Carlo search for an UNO move</title>
+                <desc id="tree-desc">In this example, move A wins three of four simulated games and move B wins one of four. The highlight traces a win for move A. W means win and L means loss.</desc>
                 <path class="edge chosen" style="--step:1" d="M280 27 L165 76"/>
                 <path class="edge " style="--step:1" d="M280 27 L395 76"/>
                 <path class="edge chosen" style="--step:2" d="M165 76 L105 127"/>
                 <path class="edge " style="--step:2" d="M165 76 L225 127"/>
                 <path class="edge " style="--step:2" d="M395 76 L335 127"/>
-                <path class="edge pruned" style="--step:2" d="M395 76 L455 127"/>
+                <path class="edge" style="--step:2" d="M395 76 L455 127"/>
                 <path class="edge chosen" style="--step:3" d="M105 127 L75 182"/>
                 <path class="edge " style="--step:3" d="M105 127 L135 182"/>
                 <path class="edge " style="--step:3" d="M225 127 L195 182"/>
-                <path class="edge pruned" style="--step:3" d="M225 127 L255 182"/>
+                <path class="edge" style="--step:3" d="M225 127 L255 182"/>
                 <path class="edge " style="--step:3" d="M335 127 L305 182"/>
                 <path class="edge " style="--step:3" d="M335 127 L365 182"/>
-                <path class="edge pruned" style="--step:3" d="M455 127 L425 182"/>
-                <path class="edge pruned" style="--step:3" d="M455 127 L485 182"/>
-                <g class="node chosen" style="--step:0" transform="translate(280 27)"><circle r="12"/><text dy=".35em">7</text></g>
-                <g class="node chosen" style="--step:1" transform="translate(165 76)"><circle r="12"/><text dy=".35em">7</text></g>
-                <g class="node " style="--step:1" transform="translate(395 76)"><circle r="12"/><text dy=".35em">≤4</text></g>
-                <g class="node chosen" style="--step:2" transform="translate(105 127)"><circle r="12"/><text dy=".35em">7</text></g>
-                <g class="node " style="--step:2" transform="translate(225 127)"><circle r="12"/><text dy=".35em">≥9</text></g>
-                <g class="node " style="--step:2" transform="translate(335 127)"><circle r="12"/><text dy=".35em">4</text></g>
-                <g class="node pruned" style="--step:2" transform="translate(455 127)"><circle r="12"/><text dy=".35em">×</text></g>
-                <g class="node chosen" style="--step:3" transform="translate(75 182)"><circle r="12"/><text dy=".35em">7</text></g>
-                <g class="node " style="--step:3" transform="translate(135 182)"><circle r="12"/><text dy=".35em">5</text></g>
-                <g class="node " style="--step:3" transform="translate(195 182)"><circle r="12"/><text dy=".35em">9</text></g>
-                <g class="node pruned" style="--step:3" transform="translate(255 182)"><circle r="12"/><text dy=".35em">×</text></g>
-                <g class="node " style="--step:3" transform="translate(305 182)"><circle r="12"/><text dy=".35em">4</text></g>
-                <g class="node " style="--step:3" transform="translate(365 182)"><circle r="12"/><text dy=".35em">3</text></g>
-                <g class="node pruned" style="--step:3" transform="translate(425 182)"><circle r="12"/><text dy=".35em">×</text></g>
-                <g class="node pruned" style="--step:3" transform="translate(485 182)"><circle r="12"/><text dy=".35em">×</text></g>
+                <path class="edge" style="--step:3" d="M455 127 L425 182"/>
+                <path class="edge" style="--step:3" d="M455 127 L485 182"/>
+                <g class="node chosen" style="--step:0" transform="translate(280 27)"><circle r="12"/><text dy=".35em">?</text></g>
+                <g class="node chosen" style="--step:1" transform="translate(165 76)"><circle r="12"/><text dy=".35em">A</text></g>
+                <g class="node " style="--step:1" transform="translate(395 76)"><circle r="12"/><text dy=".35em">B</text></g>
+                <g class="node chosen" style="--step:2" transform="translate(105 127)"><circle r="12"/><text dy=".35em">2/2</text></g>
+                <g class="node " style="--step:2" transform="translate(225 127)"><circle r="12"/><text dy=".35em">1/2</text></g>
+                <g class="node " style="--step:2" transform="translate(335 127)"><circle r="12"/><text dy=".35em">1/2</text></g>
+                <g class="node" style="--step:2" transform="translate(455 127)"><circle r="12"/><text dy=".35em">0/2</text></g>
+                <g class="node chosen" style="--step:3" transform="translate(75 182)"><circle r="12"/><text dy=".35em">W</text></g>
+                <g class="node " style="--step:3" transform="translate(135 182)"><circle r="12"/><text dy=".35em">W</text></g>
+                <g class="node " style="--step:3" transform="translate(195 182)"><circle r="12"/><text dy=".35em">W</text></g>
+                <g class="node" style="--step:3" transform="translate(255 182)"><circle r="12"/><text dy=".35em">L</text></g>
+                <g class="node " style="--step:3" transform="translate(305 182)"><circle r="12"/><text dy=".35em">W</text></g>
+                <g class="node " style="--step:3" transform="translate(365 182)"><circle r="12"/><text dy=".35em">L</text></g>
+                <g class="node" style="--step:3" transform="translate(425 182)"><circle r="12"/><text dy=".35em">L</text></g>
+                <g class="node" style="--step:3" transform="translate(485 182)"><circle r="12"/><text dy=".35em">L</text></g>
               </svg>
-              <button type="button" class="tree-replay" hidden>Trace best move</button>
+              <button type="button" class="tree-replay" hidden>Trace a winning rollout</button>
             </div>
             <div class="project-body">
-              <div class="project-meta"><span>Search-based game agents</span><span>Boston, MA · Jan–May 2026</span></div>
-              <h3>Adversarial AI</h3>
-              <p>I built a game agent that uses depth-limited minimax to choose the move with the best outcome against an opponent's strongest reply.</p>
-              <details class="notes"><summary>Implementation notes</summary><p tabindex="0">I designed heuristics to score board positions at the search limit and ordered promising moves first so alpha-beta pruning could skip unnecessary branches. I managed memory allocations and transitions between game states to keep deeper searches responsive.</p></details>
+              <div class="project-meta"><span>Monte Carlo search in Java</span><span>Boston, MA · Jan–May 2026</span></div>
+              <h3>UNO AI Agent</h3>
+              <p>The agent won 38.3% of 1,000 simulated four-player games, outperforming the random baseline by 13.5 percentage points.</p>
+              <details class="notes"><summary>Implementation notes</summary><p tabindex="0">The agent evaluates moves using only its own hand and publicly visible game data. Batching Monte Carlo simulations kept 95th-percentile decision latency at 227 ms, below the engine&rsquo;s 500 ms limit.</p></details>
             </div>
           </article>
           <article class="project-card">
             <div class="project-image cipher"><img src="assets/cipher.webp" width="1120" height="440" alt="A grid of raised tiles marked with binary digits."></div>
             <div class="project-body">
               <div class="project-meta"><span>Algorithm design</span><span>Manhattan, NY · Apr–May 2024</span></div>
-              <h3>Cybersecurity Demonstration</h3>
-              <p>I implemented SHA-256 hashing and Triple DES encryption in C and demonstrated the pipeline live using text and image files.</p>
+              <h3>Cybersecurity Algorithm Design</h3>
+              <p>The C program combines SHA-256 hashing with Triple DES file encryption and decryption.</p>
               <details class="notes"><summary>Implementation notes</summary>
                 <div class="notes-scroll" tabindex="0">
-                  <p>I learned bitwise operations and memory management in C to implement SHA-256, then passed each digest to my Triple DES routine for encryption.</p>
+                  <p>The program streams text, binary files, and PNG images, parsing incoming bytes into blocks. SHA-256 processes each 512-bit block in 64 rounds to produce a final 256-bit digest. Triple DES applies three 16-round passes to each 64-bit block.</p>
                   <div class="hash-demo" hidden>
                     <label for="hash-message">Text to hash</label>
                     <input id="hash-message" type="text" value="abc" autocomplete="off" spellcheck="false">
@@ -156,10 +156,10 @@
           <article class="project-card">
             <div class="project-image app"><img src="assets/apps.webp" width="1120" height="440" alt="An illustration of layered application windows."></div>
             <div class="project-body">
-              <div class="project-meta"><span>Full-stack development</span><span>Boston, MA · Sep 2024–present</span></div>
-              <h3>Personal Application Design</h3>
-              <p>I build React applications that fetch live data from backends written in Node.js and Python.</p>
-              <details class="notes"><summary>Implementation notes</summary><p tabindex="0">I build interfaces with HTML and CSS and use the Fetch API for asynchronous requests. GitHub Actions workflows automate cross-platform builds and release testing.</p></details>
+              <div class="project-meta"><span>AI-assisted full-stack development</span><span>Boston, MA · Sep 2024–present</span></div>
+              <h3>Portfolio Design</h3>
+              <p>GitHub Actions automates cross-platform builds and runs tests before each portfolio release.</p>
+              <details class="notes"><summary>Implementation notes</summary><p tabindex="0">Node.js and Python services handle API routing and live data requests. The development process used Gemini to draft specifications and ChatGPT to prototype and refine the interface.</p></details>
             </div>
           </article>
         </div>
@@ -175,9 +175,9 @@
       <div class="wrap section">
         <div class="section-head"><h2 id="experience-title">Experience<span class="dot">.</span></h2></div>
         <div class="featured-role">
-          <div class="role-heading"><p class="small-label">Jun 2025–present · Boston, MA</p><h3>Athens</h3><p>Full-Stack Software Engineering Intern</p></div>
+          <div class="role-heading"><p class="small-label">Jun 2025–Jan 2026 · Boston, MA</p><h3>Athens AI</h3><p>Full-Stack Software Engineering Intern</p></div>
           <ul class="contributions">
-            <li>Built a multi-layer cache for documents and AI queries, using vector similarity in ChromaDB to retrieve relevant results.</li>
+            <li>Built a multilayer cache that used ChromaDB embeddings to match language model queries with relevant documents and cached results.</li>
             <li>Developed the frontend and backend of a user command recognition pipeline with React and TypeScript.</li>
             <li>Restructured the PostgreSQL schema and built an interactive, block-based notebook in Python around the new data model.</li>
           </ul>
@@ -199,7 +199,7 @@
           </div>
           <dl class="academic-facts glass-tags">
             <div><dt>Expected graduation</dt><dd><time datetime="2028-05">May 2028</time></dd></div>
-            <div><dt>GPA</dt><dd>3.69</dd></div>
+            <div><dt>GPA</dt><dd>3.71</dd></div>
           </dl>
           <h4>Honors &amp; membership</h4>
           <ul class="plain-list">
@@ -257,12 +257,12 @@
                 <li>Dynamic Programming</li>
                 <li>Data Structures &amp; Algorithms</li>
                 <li>Time/Space Complexity Analysis</li>
-                <li>Database Management</li>
+                <li>Relational &amp; Vector Database Design</li>
+                <li>Query Optimization &amp; Indexing</li>
                 <li>Object-Oriented Programming</li>
                 <li>Data Modeling</li>
                 <li>MVT/MVC Application Design</li>
                 <li>RESTful API Design</li>
-                <li>SDLC</li>
                 <li>Machine Learning</li>
               </ul></dd>
             </div>
@@ -292,7 +292,7 @@
     <div class="wrap footer-inner">
       <h2>Get in touch<span class="dot">.</span></h2>
       <div class="footer-contact"><a class="email" href="mailto:clemensliwork@gmail.com">clemensliwork@gmail.com</a>
-        <div class="footer-links"><a href="tel:+19175436636">(917) 543-6636</a><a href="https://www.linkedin.com/in/clemens-li">LinkedIn</a><a href="./Resume%20CS%20New.pdf">Résumé (PDF)</a></div>
+        <div class="footer-links"><a href="tel:+19175436636">(917) 543-6636</a><a href="https://www.linkedin.com/in/clemens-li">LinkedIn</a><a href="./Resume%20CS.pdf">Résumé (PDF)</a></div>
       </div>
     </div>
   </footer>
